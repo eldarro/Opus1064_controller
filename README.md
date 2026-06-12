@@ -57,6 +57,17 @@ fitted to the Control port, the **keyswitch turned to ON**, and the
 **Enable button pressed once** (front panel) before any `ON` command
 will produce emission. RS-232 `OFF` works regardless.
 
+**Confirmed on the bench unit (serial 6582697, green-spot dongle):**
+RS-232 `ON` is necessary but **not sufficient** to start emission.
+From any not-currently-emitting state, the front-panel **Enable
+button must be physically pressed once**, even if the RS-232 `ON`
+has already been sent. After a RS-232 `OFF`, the button must be
+pressed again before emission can resume — RS-232 `ON` by itself
+will not wake a sleeping laser. The GUI's Control tab's "Enable
+emission" button is therefore a *handshake* call; use the Monitor
+tab's `emission_state` field to confirm whether the laser actually
+transitioned to `EMITTING`.
+
 ### Serial port
 
 - USB-to-RS-232 adapter on the host PC → mpc6000 RS-232 connector

@@ -155,8 +155,15 @@ class OpusController:
     # ------------------------------------------------------------------
 
     def enable_emission(self) -> None:
-        """Send `ON`. Subject to Interlock + Enable switch status; if the
-        keyswitch is off this is a no-op from the laser's perspective."""
+        """Send `ON` — a necessary handshake, not a one-click start.
+
+        On the bench unit (serial 6582697, green-spot dongle), RS-232
+        `ON` by itself does NOT start emission from a not-emitting
+        state — the front-panel Enable button must be physically
+        pressed once. After `disable_emission` the button must be
+        pressed again before this call has any effect. Poll
+        `get_emission_state()` to confirm the actual transition.
+        """
         self._conn.query("ON")
 
     def disable_emission(self) -> None:
